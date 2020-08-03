@@ -1,0 +1,1 @@
+[Documentation](https://github.com/kuvasz-uptime/kuvasz/wiki/Documentation)
