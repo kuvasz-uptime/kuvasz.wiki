@@ -1,5 +1,7 @@
 Kuvasz is configurable through environment variables, you can find all the available variables below:
 
+## Database connection
+
 | Variable name | Required? | Type/Values | Default value | Description |
 |-|-|-|-|-|
 | DATABASE_HOST | no | string (hostname) | localhost | The database's host |
@@ -7,11 +9,19 @@ Kuvasz is configurable through environment variables, you can find all the avail
 | DATABASE_NAME | no | string | postgres | The database's name |
 | DATABASE_USER | yes | string |  | The database user's username |
 | DATABASE_PASSWORD | yes | string |  | The database user's password |
+
+## Authentication
+
+| Variable name | Required? | Type/Values | Default value | Description |
+|-|-|-|-|-|
 | JWT_SIGNATURE_SECRET | yes | string |  | The JWT token generator's secret, must be at least 256 bits long |
 | ADMIN_USER | yes | string |  | The admin user's username |
 | ADMIN_PASSWORD | yes | string |  | The admin user's password |
-| ENABLE_HTTP_COMMUNICATION_LOG | no | true \| false | false | Toggles the HTTP communication log. It could be useful for debugging a connection problem. See the available levels below. |
-| HTTP_COMMUNICATION_LOG_LEVEL | no | TRACE \| DEBUG \| INFO | INFO | The level of the HTTP communication logging.  INFO = method + path; DEBUG = INFO + headers; TRACE = DEBUG + request/response body |
+
+## Event handlers
+
+| Variable name | Required? | Type/Values | Default value | Description |
+|-|-|-|-|-|
 | ENABLE_LOG_EVENT_HANDLER | no | true \| false | true | Toggles the log based event handler. This handler writes the events coming from monitors (e.g. UP/DOWN/redirected) to STDOUT. |
 | ENABLE_SMTP_EVENT_HANDLER | no | true \| false | false | Toggles the SMTP based event handler. If you enable it, you should also provide proper values for the variables below. |
 | SMTP_FROM_ADDRESS | depends on ENABLE_SMTP_EVENT_HANDLER | string (email) |  | The sender's address for SMTP event handler. |
@@ -21,3 +31,10 @@ Kuvasz is configurable through environment variables, you can find all the avail
 | SMTP_USERNAME | no | string | "" |  |
 | SMTP_PASSWORD | no | string | "" |  |
 | SMTP_TRANSPORT_STRATEGY | no | SMTP \| SMTP_TLS \| SMTPS | SMTP_TLS | The transport strategy for the SMTP connection. |
+
+## Misc
+
+| Variable name | Required? | Type/Values | Default value | Description |
+|-|-|-|-|-|
+| ENABLE_HTTP_COMMUNICATION_LOG | no | true \| false | false | Toggles the HTTP communication log. It could be useful for debugging a connection problem. See the available levels below. |
+| HTTP_COMMUNICATION_LOG_LEVEL | no | TRACE \| DEBUG \| INFO | INFO | The level of the HTTP communication logging.  INFO = method + path; DEBUG = INFO + headers; TRACE = DEBUG + request/response body |
