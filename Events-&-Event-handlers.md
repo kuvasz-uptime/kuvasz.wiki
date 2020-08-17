@@ -18,12 +18,12 @@ Kuvasz is following redirects through HTTP calls, so when a call is forwarded to
 
 ### `LogEventHandler`
 
-Handled events:
+**Handled events:**
 - `MonitorUpEvent`
 - `MonitorDownEvent`
 - `RedirectEvent`
 
-This handler writes a simple log message to `STDOUT` and can be switched off through the `ENABLE_LOG_EVENT_HANDLER` configuration variable.
+This handler writes a simple log message to `STDOUT` and can be switched off through the `ENABLE_LOG_EVENT_HANDLER` environment variable.
 
 **Examples:**
 
@@ -33,8 +33,8 @@ This handler writes a simple log message to `STDOUT` and can be switched off thr
 
 ### `SMTPEventHandler`
 
-Handled events:
+**Handled events:**
 - `MonitorUpEvent`
 - `MonitorDownEvent`
 
-This handler sends email messages about the state of your monitors. Same events would be suppressed, which means that two or more consecutive UP or DOWN events wouldn't end in more than one email notification.
+This handler sends email messages about the state of your monitors, and can be set up through [environment variables](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration#event-handlers). Same events would be suppressed, which means that two or more consecutive UP or DOWN events wouldn't result in more than one email notification.
