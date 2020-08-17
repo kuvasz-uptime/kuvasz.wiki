@@ -22,6 +22,10 @@ resources:
 # ...
 ```
 
+## Health checks
+
+Kuvasz provides a `/health` endpoint for readiness probes out of the box.
+
 ## Further examples
 
 You can find more concrete examples here:
