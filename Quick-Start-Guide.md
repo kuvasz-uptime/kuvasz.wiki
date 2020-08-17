@@ -1,6 +1,6 @@
 ## Requirements
 
-- You have a running PostgreSQL instance
+- You have **a running PostgreSQL instance**
 
 ## Starting Kuvasz
 
@@ -19,165 +19,23 @@ docker run -p 8080:8080 \
 kuvaszmonitoring/kuvasz:latest
 ```
 
-Although it's simple, when you want to deploy Kuvasz to production you'll probably end up with a more mature tooling or configuration. You can find the available **configuration properties [here](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration)**.
+At this point you shouldn't see any error in your logs, so you're able to create your first monitor with an API call. Please, take a look at the [**API section**](https://github.com/kuvasz-uptime/kuvasz/wiki/API) of this Wiki, to get familiar with the authentication method that Kuvasz provides.
+If you have a valid access token, then creating a monitor and scheduling an uptime check for it, is simple like that:
 
-For example, this is a working example for Kubernetes:
-
-```yaml
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: kuvasz-config
-  namespace: kuvasz
-data:
-  database_host: "database.host"
-  database_port: "5432"
-  database_name: "postgres"
-  http_communication_log_enabled: "true"
-  http_communication_log_level: INFO
-  log_handler_enabled: "true"
-  smtp_event_handler_enabled: "true"
-  smtp_host: "smtp.host"
-  smtp_port: "587"
-  smtp_from_address: "noreply@kuvasz.uptime"
-  smtp_to_address: "your.address@example.com"
-  smtp_transport_strategy: "SMTP_TLS"
-
----
-
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: kuvasz-service
-  namespace: kuvasz
-spec:
-  selector:
-    matchLabels:
-      app: kuvasz-service
-  template:
-    metadata:
-      labels:
-        app: kuvasz-service
-    spec:
-      containers:
-        - image: kuvaszmonitoring/kuvasz:latest
-          name: kuvasz-service
-          resources:
-            requests:
-              memory: 154Mi # Pay attention to this limit!
-              cpu: 1024m
-            limits:
-              memory: 384Mi # Pay attention to this limit! It's the lowest memory limit you can set to have a stable service
-              cpu: 1024m
-          tty: true
-          ports:
-            - containerPort: 8080
-          env:
-            - name: DATABASE_HOST
-              valueFrom:
-                configMapKeyRef:
-                  name: kuvasz-config
-                  key: database_host
-            - name: DATABASE_PORT
-              valueFrom:
-                configMapKeyRef:
-                  name: kuvasz-config
-                  key: database_port
-            - name: DATABASE_NAME
-              valueFrom:
-                configMapKeyRef:
-                  name: kuvasz-config
-                  key: database_name
-            - name: HTTP_COMMUNICATION_LOG_LEVEL
-              valueFrom:
-                configMapKeyRef:
-                  name: kuvasz-config
-                  key: http_communication_log_level
-            - name: HTTP_COMMUNICATION_LOG_ENABLED
-              valueFrom:
-                configMapKeyRef:
-                  name: kuvasz-config
-                  key: http_communication_log_enabled
-            - name: ADMIN_USER
-              valueFrom:
-                secretKeyRef:
-                  name: admin-credentials
-                  key: username
-            - name: ADMIN_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: admin-credentials
-                  key: password
-            - name: DATABASE_USER
-              valueFrom:
-                secretKeyRef:
-                  name: postgres-credentials
-                  key: username
-            - name: DATABASE_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: postgres-credentials
-                  key: password
-            - name: JWT_SIGNATURE_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: jwt-generator-secret
-                  key: secret
-            - name: SMTP_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: smtp-credentials
-                  key: username
-            - name: SMTP_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: smtp-credentials
-                  key: password
-            - name: SMTP_HOST
-              valueFrom:
-                configMapKeyRef:
-                  name: kuvasz-config
-                  key: smtp_host
-            - name: SMTP_PORT
-              valueFrom:
-                configMapKeyRef:
-                  name: kuvasz-config
-                  key: smtp_port
-            - name: SMTP_TRANSPORT_STRATEGY
-              valueFrom:
-                configMapKeyRef:
-                  name: kuvasz-config
-                  key: smtp_transport_strategy
-            - name: ENABLE_SMTP_EVENT_HANDLER
-              valueFrom:
-                configMapKeyRef:
-                  name: kuvasz-config
-                  key: smtp_event_handler_enabled
-            - name: SMTP_FROM_ADDRESS
-              valueFrom:
-                configMapKeyRef:
-                  name: kuvasz-config
-                  key: smtp_from_address
-            - name: SMTP_TO_ADDRESS
-              valueFrom:
-                configMapKeyRef:
-                  name: kuvasz-config
-                  key: smtp_to_address
-
----
-
-apiVersion: v1
-kind: Service
-metadata:
-  name: kuvasz-service
-  namespace: kuvasz
-spec:
-  ports:
-    - port: 8080
-      protocol: TCP
-      targetPort: 8080
-  selector:
-    app: kuvasz-service
-  type: LoadBalancer
-
+```shell
+curl --location --request POST 'https://your.host:8080/monitor/' \
+--header 'Authorization: Bearer YourAccessToken' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "name": "my_first_monitor",
+    "url": "https://website.to.check",
+    "uptimeCheckInterval": 60
+}'
 ```
+
+You can read more about **monitor management** in the [dedicated section](https://github.com/kuvasz-uptime/kuvasz/wiki/Monitor-management) of the Wiki.
+
+Although the example above is simple, when you want to deploy Kuvasz to production you'll probably end up with a more mature tooling or configuration. You can find the available **configuration properties [here](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration)**.
+If you are going to deploy Kuvasz with **docker-compose or Kubernetes**, you should take a look at the [**deployment related examples**](https://github.com/kuvasz-uptime/kuvasz/tree/main/examples), or at the [**Deployment**](https://github.com/kuvasz-uptime/kuvasz/wiki/Deployment) section of the Wiki.
+
+If you want to know more about the fundamentals of Kuvasz, head to the [**Events & Event handlers**](https://github.com/kuvasz-uptime/kuvasz/wiki/Events-&-Event-handlers) section.
