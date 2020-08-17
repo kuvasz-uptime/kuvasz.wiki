@@ -18,6 +18,10 @@ While it is possible to manipulate your monitors directly in the database (follo
 - update -> `PATCH /monitor/{id}`
 - deletion -> `DELETE /monitor/{id}`
 
+### Unique names
+
+When you create a new monitor, you have to make sure that the name of it is unique, otherwise you'll get back a `400 - Bad Request` from the service.
+
 ### `uptimeCheckInterval`
 
 The `uptimeCheckInterval` property on the API represents the interval between two consecutive uptime check **in seconds**. The shortest interval you can set is *60 seconds*.
