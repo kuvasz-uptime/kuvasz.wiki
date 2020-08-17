@@ -8,8 +8,8 @@ The API endpoints are sitting behind a JWT based authentication/authorization (e
 curl --location --request POST 'https://your.host:8080/login' \
 --header 'Content-Type: application/json' \
 --data-raw '{
-	"username": "YourUserName",
-	"password": "YourPassword"
+	"username": "YourAdminUserName",
+	"password": "YourAdminPassword"
 }'
 ```
 
@@ -17,7 +17,7 @@ The token in the response will be valid for 1 hour:
 
 ```json
 {
-    "username": "YourUserName",
+    "username": "YourAdminUserName",
     "roles": [
         "ROLE_ADMIN"
     ],
