@@ -1,0 +1,1 @@
+Kuvasz is built around events and their handlers. Every check it makes, emits an event, and the handlers who are subscribed to them handle them in different ways. 
