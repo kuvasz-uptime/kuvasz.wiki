@@ -38,3 +38,11 @@ This handler writes a simple log message to `STDOUT` and can be switched off thr
 - `MonitorDownEvent`
 
 This handler sends email messages about the state of your monitors, and can be set up through [environment variables](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration#event-handlers). Same events would be suppressed, which means that two or more consecutive UP or DOWN events wouldn't result in more than one email notification.
+
+### `SlackEventHandler`
+
+**Handled events:**
+- `MonitorUpEvent`
+- `MonitorDownEvent`
+
+This handler sends notifications through an incoming webhook to Slack about the state of your monitors, and can be set up through [environment variables](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration#event-handlers). Same events would be suppressed, which means that two or more consecutive UP or DOWN events wouldn't result in more than one notification.
