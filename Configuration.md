@@ -31,6 +31,8 @@ Kuvasz is configurable through environment variables, you can find all the avail
 | SMTP_USERNAME | no | string | "" |  |
 | SMTP_PASSWORD | no | string | "" |  |
 | SMTP_TRANSPORT_STRATEGY | no | SMTP \| SMTP_TLS \| SMTPS | SMTP_TLS | The transport strategy for the SMTP connection. |
+| ENABLE_SLACK_EVENT_HANDLER | no | true \| false | false | Toggles the Slack event handler. If you enable it, you should also provide a proper value for SLACK_WEBHOOK_URL |
+| SLACK_WEBHOOK_URL | depends on ENABLE_SLACK_EVENT_HANDLER | string (url) |  | The URL of your incoming webhook for Slack. |
 
 ## Misc
 
