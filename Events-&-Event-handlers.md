@@ -16,7 +16,7 @@ Kuvasz is following redirects through HTTP calls, so when a call is forwarded to
 
 ## Event handlers
 
-### `LogEventHandler`
+### STDOUT log
 
 **Handled events:**
 - `MonitorUpEvent`
@@ -31,7 +31,7 @@ This handler writes a simple log message to `STDOUT` and can be switched off thr
 - `Your monitor "test_down" (https://test2.com) is DOWN. Reason: Connect Error: Connection refused: test2.com`
 - `Request to "test_redirected" (https://redirected.com) has been redirected`
 
-### `SMTPEventHandler`
+### SMTP
 
 **Handled events:**
 - `MonitorUpEvent`
@@ -39,10 +39,11 @@ This handler writes a simple log message to `STDOUT` and can be switched off thr
 
 This handler sends email messages about the state of your monitors, and can be set up through [environment variables](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration#event-handlers). Same events would be suppressed, which means that two or more consecutive UP or DOWN events wouldn't result in more than one email notification.
 
-### `SlackEventHandler`
+### Slack
 
 **Handled events:**
 - `MonitorUpEvent`
 - `MonitorDownEvent`
 
 This handler sends notifications through an incoming webhook to Slack about the state of your monitors, and can be set up through [environment variables](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration#event-handlers). Same events would be suppressed, which means that two or more consecutive UP or DOWN events wouldn't result in more than one notification.
+If you aren't familiar with Slack's webhooks, you can read about the initial setup [here](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks).
