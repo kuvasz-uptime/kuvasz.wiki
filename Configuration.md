@@ -20,9 +20,16 @@ Kuvasz is configurable through environment variables, you can find all the avail
 
 ## Event handlers
 
+### Log
+
 | Variable name | Required? | Type/Values | Default value | Description |
 |-|-|-|-|-|
 | ENABLE_LOG_EVENT_HANDLER | no | true \| false | true | Toggles the log based event handler. This handler writes the events coming from monitors (e.g. UP/DOWN/redirected) to STDOUT. |
+
+### SMTP
+
+| Variable name | Required? | Type/Values | Default value | Description |
+|-|-|-|-|-|
 | ENABLE_SMTP_EVENT_HANDLER | no | true \| false | false | Toggles the SMTP based event handler. If you enable it, you should also provide proper values for the variables below. |
 | SMTP_FROM_ADDRESS | depends on ENABLE_SMTP_EVENT_HANDLER | string (email) |  | The sender's address for SMTP event handler. |
 | SMTP_TO_ADDRESS | depends on ENABLE_SMTP_EVENT_HANDLER | string (email) |  | The recipient's address for SMTP event handler. This is where Kuvasz sends the email notifications about monitors. |
@@ -31,6 +38,11 @@ Kuvasz is configurable through environment variables, you can find all the avail
 | SMTP_USERNAME | no | string | "" |  |
 | SMTP_PASSWORD | no | string | "" |  |
 | SMTP_TRANSPORT_STRATEGY | no | SMTP \| SMTP_TLS \| SMTPS | SMTP_TLS | The transport strategy for the SMTP connection. |
+
+### Slack
+
+| Variable name | Required? | Type/Values | Default value | Description |
+|-|-|-|-|-|
 | ENABLE_SLACK_EVENT_HANDLER | no | true \| false | false | Toggles the Slack event handler. If you enable it, you should also provide a proper value for SLACK_WEBHOOK_URL |
 | SLACK_WEBHOOK_URL | depends on ENABLE_SLACK_EVENT_HANDLER | string (url) |  | The URL of your incoming webhook for Slack. |
 
