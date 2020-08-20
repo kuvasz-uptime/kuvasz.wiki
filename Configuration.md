@@ -18,6 +18,14 @@ Kuvasz is configurable through environment variables, you can find all the avail
 | ADMIN_USER | yes | string |  | The admin user's username |
 | ADMIN_PASSWORD | yes | string |  | The admin user's password |
 
+## App config
+
+| Variable name | Required? | Type/Values | Default value | Description |
+|-|-|-|-|-|
+| ENABLE_HTTP_COMMUNICATION_LOG | no | true \| false | false | Toggles the HTTP communication log. It could be useful for debugging a connection problem. See the available levels below. |
+| HTTP_COMMUNICATION_LOG_LEVEL | no | TRACE \| DEBUG \| INFO | INFO | The level of the HTTP communication logging.  INFO = method + path; DEBUG = INFO + headers; TRACE = DEBUG + request/response body |
+| DATA_RETENTION_DAYS | no | number (minimum value = 7) | 30 | Kuvasz will retain your logs (about uptime events and measured latencies) for X days |
+
 ## Event handlers
 
 ### Log
@@ -45,10 +53,3 @@ Kuvasz is configurable through environment variables, you can find all the avail
 |-|-|-|-|-|
 | ENABLE_SLACK_EVENT_HANDLER | no | true \| false | false | Toggles the Slack event handler. If you enable it, you should also provide a proper value for SLACK_WEBHOOK_URL |
 | SLACK_WEBHOOK_URL | depends on ENABLE_SLACK_EVENT_HANDLER | string (url) |  | The URL of your incoming webhook for Slack. |
-
-## Misc
-
-| Variable name | Required? | Type/Values | Default value | Description |
-|-|-|-|-|-|
-| ENABLE_HTTP_COMMUNICATION_LOG | no | true \| false | false | Toggles the HTTP communication log. It could be useful for debugging a connection problem. See the available levels below. |
-| HTTP_COMMUNICATION_LOG_LEVEL | no | TRACE \| DEBUG \| INFO | INFO | The level of the HTTP communication logging.  INFO = method + path; DEBUG = INFO + headers; TRACE = DEBUG + request/response body |
