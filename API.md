@@ -2,7 +2,7 @@ Kuvasz provides a REST API that you can use to manage your monitors. You can fin
 
 ## Authentication
 
-The API endpoints are sitting behind a JWT based authentication/authorization (except `/health`). To use them, you have to call `/login` first:
+The API endpoints are sitting behind a JWT based authentication/authorization (except `/health` and `/info`). To use them, you have to call `/login` first:
 
 ```shell
 curl --location --request POST 'https://your.host:8080/login' \
