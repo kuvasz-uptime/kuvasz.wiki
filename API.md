@@ -30,7 +30,7 @@ The token in the response will be valid for 1 hour:
 Now, you can send your authenticated requests with your fresh new token in the header:
 
 ```shell
-curl --location --request GET 'https://your.host:8080/monitor/details' \
+curl --location --request GET 'https://your.host:8080/monitors' \
 --header 'Authorization: Bearer eyJhbGciHJFKIjfjzI1NiJ9.eyJzdWIiOiJEYXZleU1vb3JlIiwibmJmIjdf657adf8da65NTkyLCJyb2xlcyI6WyJST0xFX0FETUlOIl0sImlzcyI6Imt1dmFzeiIsImV4cCI6MTU5NzYwNTE5MiwiaWF0IjoxNTk3NjAxNTkyfQ.EDAeFfsdfsfdsoJmUtP11XLGksmiVDttU_N4dsfsdXJLP4' \
 --header 'Content-Type: application/json'
 ```

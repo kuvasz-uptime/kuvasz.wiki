@@ -14,9 +14,9 @@ While it is possible to manipulate your monitors directly in the database (follo
 
 **There are dedicated endpoints for:**
 
-- creation -> `POST /monitor`
-- update -> `PATCH /monitor/{id}`
-- deletion -> `DELETE /monitor/{id}`
+- creation -> `POST /monitors`
+- update -> `PATCH /monitors/{id}`
+- deletion -> `DELETE /monitors/{id}`
 
 ### Unique names
 
@@ -43,7 +43,7 @@ Through the provided `PATCH` endpoint you can make partial updates to a monitor,
 **Example** (Updating only the uptimeCheckInterval of a monitor):
 
 ```shell
-curl --location --request PATCH 'https://your.host:8080/monitor/4' \
+curl --location --request PATCH 'https://your.host:8080/monitors/4' \
 --header 'Authorization: Bearer YourAccesstoken' \
 --header 'Content-Type: application/json' \
 --data-raw '{
