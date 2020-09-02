@@ -52,3 +52,11 @@ Kuvasz is configurable through environment variables, you can find all the avail
 |-|-|-|-|-|
 | ENABLE_SLACK_EVENT_HANDLER | no | true \| false | false | Toggles the Slack event handler. If you enable it, you should also provide a proper value for SLACK_WEBHOOK_URL |
 | SLACK_WEBHOOK_URL | depends on ENABLE_SLACK_EVENT_HANDLER | string (url) |  | The URL of your incoming webhook for Slack. |
+
+### Telegram
+
+| Variable name | Required? | Type/Values | Default value | Description |
+|-|-|-|-|-|
+| ENABLE_TELEGRAM_EVENT_HANDLER | no | true \| false | false | Toggles the Telegram event handler. If you enable it, you should also provide proper values for TELEGRAM_API_TOKEN and TELEGRAM_CHAT_ID |
+| TELEGRAM_API_TOKEN | depends on ENABLE_TELEGRAM_EVENT_HANDLER | string |  | The dedicated API token of your Bot |
+| TELEGRAM_CHAT_ID | depends on ENABLE_TELEGRAM_EVENT_HANDLER | string |  | The ID or `@channelusername` where the notifications will be sent |

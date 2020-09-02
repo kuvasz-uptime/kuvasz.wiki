@@ -59,3 +59,12 @@ This handler sends email messages about the state of your monitors, and can be s
 
 This handler sends notifications through an incoming webhook to Slack about the state of your monitors, and can be set up through [environment variables](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration#event-handlers). Same events would be suppressed, which means that two or more consecutive UP or DOWN events wouldn't result in more than one notification.
 If you aren't familiar with Slack's webhooks, you can read about the initial setup [here](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks).
+
+### Telegram (`telegram-event-handler`)
+
+**Handled events:**
+- `MonitorUpEvent`
+- `MonitorDownEvent`
+
+This handler sends notifications through the Bot API to Telegram about the state of your monitors, and can be set up through [environment variables](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration#event-handlers). Same events would be suppressed, which means that two or more consecutive UP or DOWN events wouldn't result in more than one notification.
+If you aren't familiar with Telegram's bots, you can read about them [here](https://core.telegram.org/bots).
