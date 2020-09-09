@@ -14,6 +14,18 @@ Has been emitted when a website is unreachable, an it contains the cause of the 
 
 Kuvasz is following redirects through HTTP calls, so when a call is forwarded to an other address, a RedirectEvent will be emitted. It contains the new location from the `Location` header of the original response.
 
+### `SSLValidEvent`
+
+Has been emitted when everything's fine with your certificate (valid and won't expire in 30 days).
+
+### `SSLInvalidEvent`
+
+Has been emitted when there is a problem with your site's certificate, so it's considered invalid.
+
+### `SSLWillExpireEvent`
+
+Has been emitted when your certificate will expire **in 30 days**.
+
 ## Event handlers
 
 You can get information about the configured handlers through the built-in [`/info` endpoint](https://kuvasz-uptime.github.io/kuvasz/api-doc/#/Management%20operations/info), which can be called without authentication as well. The response will be an object like that:
@@ -23,7 +35,8 @@ You can get information about the configured handlers through the built-in [`/in
   "handlers": {
     "log-event-handler.enabled": true,
     "smtp-event-handler.enabled": false,
-    "slack-event-handler.enabled": true
+    "slack-event-handler.enabled": true,
+    "telegram-event-handler.enabled": true
   }
 }
 ``` 
@@ -34,6 +47,9 @@ You can get information about the configured handlers through the built-in [`/in
 - `MonitorUpEvent`
 - `MonitorDownEvent`
 - `RedirectEvent`
+- `SSLValidEvent`
+- `SSLInvalidEvent`
+- `SSLWillExpireEvent`
 
 This handler writes a simple log message to `STDOUT` and can be switched off through the `ENABLE_LOG_EVENT_HANDLER` environment variable.
 
@@ -48,6 +64,9 @@ This handler writes a simple log message to `STDOUT` and can be switched off thr
 **Handled events:**
 - `MonitorUpEvent`
 - `MonitorDownEvent`
+- `SSLValidEvent`
+- `SSLInvalidEvent`
+- `SSLWillExpireEvent`
 
 This handler sends email messages about the state of your monitors, and can be set up through [environment variables](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration#event-handlers). Same events would be suppressed, which means that two or more consecutive UP or DOWN events wouldn't result in more than one email notification.
 
@@ -56,6 +75,9 @@ This handler sends email messages about the state of your monitors, and can be s
 **Handled events:**
 - `MonitorUpEvent`
 - `MonitorDownEvent`
+- `SSLValidEvent`
+- `SSLInvalidEvent`
+- `SSLWillExpireEvent`
 
 This handler sends notifications through an incoming webhook to Slack about the state of your monitors, and can be set up through [environment variables](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration#event-handlers). Same events would be suppressed, which means that two or more consecutive UP or DOWN events wouldn't result in more than one notification.
 If you aren't familiar with Slack's webhooks, you can read about the initial setup [here](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks).
@@ -65,6 +87,9 @@ If you aren't familiar with Slack's webhooks, you can read about the initial set
 **Handled events:**
 - `MonitorUpEvent`
 - `MonitorDownEvent`
+- `SSLValidEvent`
+- `SSLInvalidEvent`
+- `SSLWillExpireEvent`
 
 This handler sends notifications through the Bot API to Telegram about the state of your monitors, and can be set up through [environment variables](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration#event-handlers). Same events would be suppressed, which means that two or more consecutive UP or DOWN events wouldn't result in more than one notification.
 If you aren't familiar with Telegram's bots, you can read about them [here](https://core.telegram.org/bots).

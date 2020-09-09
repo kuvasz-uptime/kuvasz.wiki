@@ -23,7 +23,7 @@ Kuvasz is configurable through environment variables, you can find all the avail
 | Variable name | Required? | Type/Values | Default value | Description |
 |-|-|-|-|-|
 | ENABLE_HTTP_COMMUNICATION_LOG | no | true \| false | false | Toggles the HTTP communication log. It could be useful for debugging a connection problem. |
-| DATA_RETENTION_DAYS | no | number (minimum value = 7) | 30 | Kuvasz will retain your logs (about uptime events and measured latencies) for X days |
+| DATA_RETENTION_DAYS | no | number (minimum value = 7) | 30 | Kuvasz will retain your logs (about uptime and SSL events and measured latencies) for X days |
 
 ## Event handlers
 

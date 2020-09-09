@@ -40,7 +40,7 @@ If you want to permanently remove a monitor and all of its historical data, you 
 
 Through the provided `PATCH` endpoint you can make partial updates to a monitor, which means that you don't have to specify the value of a property if you don't want to touch it at all.
 
-**Example** (Updating only the uptimeCheckInterval of a monitor):
+**Example** (Updating only the `uptimeCheckInterval` property of a monitor):
 
 ```shell
 curl --location --request PATCH 'https://your.host:8080/monitors/4' \
@@ -48,5 +48,21 @@ curl --location --request PATCH 'https://your.host:8080/monitors/4' \
 --header 'Content-Type: application/json' \
 --data-raw '{
     "uptimeCheckInterval": 120
+}'
+```
+
+### Enable SSL check for a given monitor
+
+You can enable the SSL checking for a given monitor by providing a `true` value for the `sslCheckEnabled` property when you create or update the monitor.
+SSL checks are happening one minute after you create or update a monitor, and periodically (once a day) after that. If you completely disable a monitor (by its `enabled` property), SSL checks won't be scheduled for it (`enabled` works as a "main" switch).
+
+**Example** (Updating only the `sslCheckEnabled` property of a monitor):
+
+```shell
+curl --location --request PATCH 'https://your.host:8080/monitors/4' \
+--header 'Authorization: Bearer YourAccesstoken' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "sslCheckEnabled": true
 }'
 ```
