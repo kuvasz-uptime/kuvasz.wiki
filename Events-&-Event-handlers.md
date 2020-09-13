@@ -8,7 +8,7 @@ Has been emitted when a website passes the uptime check, i.e. it's live and "hea
 
 ### `MonitorDownEvent`
 
-Has been emitted when a website is unreachable, an it contains the cause of the error.
+Has been emitted when a website is unreachable, and it contains the cause of the error.
 
 ### `RedirectEvent`
 
