@@ -3,7 +3,7 @@ Welcome to the Kuvasz Wiki!
 ## ℹ️  What is Kuvasz?
 
 Kuvasz is a **headless uptime monitor service**, which means that it is able to watch all of your precious websites and notifies you if something bad happens to them. It is built in Kotlin, on top of the awesome [Micronaut framework](https://github.com/micronaut-projects). 
-There are a lot of exciting, new features on the roadmap, you should check them out [here](https://github.com/kuvasz-uptime/kuvasz/projects/1). If you don't prefer headless services, stay calm, _Kuvasz Dashboard_, a full-featured but standalone GUI for the service is also on its way.
+There are a lot of exciting, new features on the roadmap, you should check them out [here](https://github.com/kuvasz-uptime/kuvasz/projects/1).
 
 ### Where does the name come from?
 
@@ -18,11 +18,10 @@ Kuvasz (pronounce as [ˈkuvɒs]) is an ancient hungarian breed of livestock & gu
 - Telegram notifications through the Bot API
 - Configurable data retention period
 
-### Under development  🚧
+### Future ideas  🚧
 
 - Regular Lighthouse audits for your websites
 - Pagerduty, Opsgenie integration
-- Kuvasz Dashboard, a standalone GUI
 
 ## ⚡️ Quick start guide
 
