@@ -51,10 +51,10 @@ curl --location --request PATCH 'https://your.host:8080/monitors/4' \
 }'
 ```
 
-### Enable SSL check for a given monitor
+### Enable the SSL check for a given monitor
 
 You can enable the SSL checking for a given monitor by providing a `true` value for the `sslCheckEnabled` property when you create or update the monitor.
-SSL checks are happening one minute after you create or update a monitor, and periodically (once a day) after that. If you completely disable a monitor (by its `enabled` property), SSL checks won't be scheduled for it (`enabled` works as a "main" switch).
+SSL checks are happening one minute after you create or update a monitor, and periodically (once a day) after that. If you completely disable a monitor (by its `enabled` property), SSL checks won't be scheduled for it (`enabled` works as a "main" switch in this case).
 
 **Example** (Updating only the `sslCheckEnabled` property of a monitor):
 
@@ -65,4 +65,42 @@ curl --location --request PATCH 'https://your.host:8080/monitors/4' \
 --data-raw '{
     "sslCheckEnabled": true
 }'
+```
+
+### Add/update PagerDuty's integration key for a given monitor
+
+You can enable the PagerDuty integration for a given monitor by providing your PagerDuty service's integration key in one of the following ways:
+
+**Providing a key when you create your monitor:**
+
+```shell
+curl --location --request POST 'https://your.host:8080/monitors/' \
+--header 'Authorization: Bearer YourAccessToken' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "name": "my_first_monitor",
+    "url": "https://website.to.check",
+    "uptimeCheckInterval": 60,
+    "pagerdutyIntegrationKey": "YourSecretIntegrationKeyFromPagerDuty"
+}'
+```
+
+**Adding/updating a key for an existing monitor:**
+
+```shell
+curl --location --request PUT 'https://your.host:8080/monitors/4/pagerduty-integration-key' \
+--header 'Authorization: Bearer YourAccesstoken' \
+--header 'Content-Type: application/json' \
+--data-raw '{
+    "pagerdutyIntegrationKey": "YourSecretIntegrationKeyFromPagerDuty"
+}'
+```
+
+Don't forget, you also have to enable the handler through Kuvasz's [configuration variables](https://github.com/kuvasz-uptime/kuvasz/wiki/Configuration#event-handlers) to make the integration work!
+
+If you want to disable a monitor's integration with PagerDuty, you can just simply delete the integration key of it with an API call like that:
+
+```shell
+curl --location --request DELETE 'https://your.host:8080/monitors/4/pagerduty-integration-key' \
+--header 'Authorization: Bearer YourAccesstoken'
 ```

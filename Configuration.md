@@ -60,3 +60,9 @@ Kuvasz is configurable through environment variables, you can find all the avail
 | ENABLE_TELEGRAM_EVENT_HANDLER | no | true \| false | false | Toggles the Telegram event handler. If you enable it, you should also provide proper values for TELEGRAM_API_TOKEN and TELEGRAM_CHAT_ID |
 | TELEGRAM_API_TOKEN | depends on ENABLE_TELEGRAM_EVENT_HANDLER | string |  | The dedicated API token of your Bot |
 | TELEGRAM_CHAT_ID | depends on ENABLE_TELEGRAM_EVENT_HANDLER | string |  | The ID or `@channelusername` where the notifications will be sent |
+
+### PagerDuty
+
+| Variable name | Required? | Type/Values | Default value | Description |
+|-|-|-|-|-|
+| ENABLE_PAGERDUTY_EVENT_HANDLER | no | true \| false | false | Toggles the PagerDuty event handler. If you enable it, you should also provide [your PagerDuty service's integration key for the given monitor](https://github.com/kuvasz-uptime/kuvasz/wiki/Monitor-management) to make the integration work |
