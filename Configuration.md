@@ -31,7 +31,7 @@ Kuvasz is configurable through environment variables, you can find all the avail
 
 | Variable name | Required? | Type/Values | Default value | Description |
 |-|-|-|-|-|
-| ENABLE_LOG_EVENT_HANDLER | no | true \| false | true | Toggles the log based event handler. This handler writes the events coming from monitors (e.g. UP/DOWN/redirected) to STDOUT. |
+| ENABLE_LOG_EVENT_HANDLER | no | true \| false | true | Toggles the log based event handler. This handler writes the events coming from monitors (i.e. UP/DOWN/redirected) to STDOUT. |
 
 ### SMTP
 

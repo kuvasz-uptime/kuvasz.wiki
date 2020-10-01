@@ -1,4 +1,4 @@
-Kuvasz provides a REST API that you can use to manage your monitors. You can find the latest documentation in OpenAPI 3.0 format here: [API docs](https://kuvasz-uptime.github.io/kuvasz/api-doc/). Note that a running service also **exposes this documentation** at the `/swagger-ui` route, e.g. https://your.host:8080/swagger-ui.
+Kuvasz provides a REST API that you can use to manage your monitors. You can find the latest documentation in OpenAPI 3.0 format here: [API docs](https://kuvasz-uptime.github.io/kuvasz/api-doc/). Note that a running service also **exposes this documentation** at the `/swagger-ui` route, i.e. https://your.host:8080/swagger-ui.
 
 ## Authentication
 
