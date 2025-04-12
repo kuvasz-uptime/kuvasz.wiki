@@ -73,4 +73,4 @@ If you want to know more about the fundamentals of Kuvasz, head to the [**Events
 
 ## ⁉️ Do you have a question?
 
-There is a dedicated room for Kuvasz on [Gitter](https://gitter.im/kuvasz-uptime/community).
+Let's head to the [discussions](https://github.com/kuvasz-uptime/kuvasz/discussions)!
